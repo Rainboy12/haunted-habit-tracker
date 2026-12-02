@@ -90,7 +90,8 @@
 
   function shiftDate(iso, delta) {
     var parts = iso.split('-').map(Number);
-    var d = new Date(parts[0], parts[1] - 1, parts[2] + delta * DAY_MS);
+    var d = new Date(parts[0], parts[1] - 1, parts[2]);
+    d.setDate(d.getDate() + delta);
     var m = String(d.getMonth() + 1).padStart(2, '0');
     var day = String(d.getDate()).padStart(2, '0');
     return d.getFullYear() + '-' + m + '-' + day;
