@@ -28,10 +28,19 @@
   - [x] 5.1 Demo-habits loader with backfilled check-ins
   - [x] 5.2 `node --check app.js` + HTML parse smoke check
   - [x] 5.3 Responsive check (mobile 360px layout)
-  - [ ] 5.4 Live verification on the GitHub Pages URL (after deploy)
+  - [x] 5.4 Live verification on the GitHub Pages URL (after deploy)
+  - Verified: HTTP 200, correct title, app.js + styles.css 200. Headless
+    Chrome interaction suite passed: add habit, check-in (streak 1, treats),
+    double check-in blocked, costume card canvas renders (368KB PNG),
+    persistence across reload, demo streaks 6/13/3 with correct levels,
+    trick fires once on a missed day (banner + counter 1, streak 0).
+  - Bug found + fixed by that suite: shiftDate added milliseconds to the
+    day-of-month number, so multi-day streaks always computed as 1.
 
 - [x] 6. Repository and deployment
   - [x] 6.1 MIT LICENSE, README with setup instructions, KIRO-USAGE write-up
   - [x] 6.2 `.kiro/` spec, steering and hooks at repo root
-  - [ ] 6.3 Create public GitHub repo Rainboy12/haunted-habit-tracker and push
-  - [ ] 6.4 Enable GitHub Pages and verify the live URL responds
+  - [x] 6.3 Create public GitHub repo Rainboy12/haunted-habit-tracker and push
+  - [x] 6.4 Enable GitHub Pages and verify the live URL responds
+    - Repo: https://github.com/Rainboy12/haunted-habit-tracker
+    - Live: https://rainboy12.github.io/haunted-habit-tracker/ (HTTP 200 verified)
